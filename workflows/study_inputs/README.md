@@ -29,7 +29,6 @@ China individual cortical models use the shared individual covariates and geogra
 | SI1 | `analyses/run_word_pipeline.py` | cleaned indices, PC1 scores and validation correlations | SI1 original layout |
 | SI2 | traveling-participant assembler/calibration | aligned site measurements and cross-participant errors | SI2 original layout |
 | SI3 | `simulation/generate_si3.m`, `export_si3_source.py` | simulation realizations and summaries | `simulation/plot_si3.m` |
-| SI4 | annual residence extraction and selected-participant table | durations and geographic routes | SI4 original layout |
 
 ## Province maps and age distributions
 

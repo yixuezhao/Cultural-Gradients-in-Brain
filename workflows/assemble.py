@@ -11,7 +11,7 @@ from cultural_pca import leave_one_dimension_out,joint_pca_axis_angles
 from psychometrics import anova_icc
 
 MAPS=['Figure2','Figure5','ExtendedDataFigure4','ExtendedDataFigure5','ExtendedDataFigure7','ExtendedDataFigure8','ExtendedDataFigure14']
-FIGURES=['Figure'+str(i) for i in range(1,6)]+['ExtendedDataFigure'+str(i) for i in range(1,16)]+['SupplementaryFigure'+str(i) for i in range(1,5)]
+FIGURES=['Figure'+str(i) for i in range(1,6)]+['ExtendedDataFigure'+str(i) for i in range(1,16)]+['SupplementaryFigure'+str(i) for i in range(1,4)]
 
 def assemble(figure,d,repetitions=10000,seed=42):
     for key,value in d.items():
@@ -120,19 +120,6 @@ def assemble(figure,d,repetitions=10000,seed=42):
         for j in range(2):
             heat('deviation'+str(j+1),source['heatmaps'][j],d['center_labels'])
             v=source['relative_error'][j];add('calibration'+str(j+1),'bars',y=v,labels=source['models'],color=np.tile([.5,.6,.75],(len(v),1)),ylabel='Relative error (%)')
-    elif figure=='SupplementaryFigure4':
-        from collections import Counter
-        duration=np.asarray(d['duration']);birth=np.asarray(d['birth_province']).astype(str);dest=np.asarray(d['destination_province']).astype(str)
-        if duration.ndim!=1 or not len(duration) or not (len(duration)==len(birth)==len(dest)) or np.any(duration<0) or np.any(duration!=duration.astype(int)):raise ValueError('Aligned nonnegative integer durations and province labels required')
-        n=len(duration);routes=list(zip(birth.astype(str),dest.astype(str)));counts=Counter(routes)
-        selected=[v for v in sorted(counts,key=lambda k:(-counts[k],k)) if v[0]!=v[1]][:15]
-        rc=[]
-        for a,b in selected:
-            t=duration[(birth==a)&(dest==b)];rc.append([(t<=1).sum(),((t>=2)&(t<=3)).sum(),((t>=4)&(t<=5)).sum(),(t>=6).sum()])
-        source=dict(n=n,years=np.arange(int(duration.max())+1),counts=np.bincount(duration.astype(int)),median=np.median(duration),iqr=np.quantile(duration,[.25,.75]),route_labels=np.array([a+' → '+b for a,b in selected]),route_counts=np.asarray(rc).reshape(-1,4))
-        source['route_percentages']=100*source['route_counts']/n
-        add('duration','bars',y=100*source['counts']/n,labels=source['years'],color=np.tile([.53,.60,.71],(len(source['years']),1)),ylabel='Participants (%)')
-        if selected:heat('routes',source['route_percentages'],source['route_labels'],np.array(['0–1','2–3','4–5','6+'],object))
     else:raise ValueError('Unknown figure')
     return source,panels
 

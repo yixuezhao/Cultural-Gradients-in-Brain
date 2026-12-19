@@ -13,7 +13,6 @@ render_brain_map(fullfile(p,'brain.mat'),fullfile(out,'brain'));
 render_vertex_map(fullfile(p,'vertex.mat'),fullfile(out,'vertex'));
 reproduce_suppfig1(fullfile(p,'si1.mat'),out);
 reproduce_suppfig2(fullfile(p,'si2.mat'),out);
-reproduce_suppfig4(fullfile(p,'si4.mat'),out);
 plot_fig2e_snr(fullfile(p,'snr.mat'),out);
 reproduce_edfig15a(fullfile(p,'ed15a.mat'),out);
 reproduce_edfig15b(fullfile(p,'ed15b.mat'),out);
@@ -35,7 +34,7 @@ The JSON contains columns and panels. Each panel has region (china, world or usa
 
 ## Dedicated statistical layouts
 
-All nine functions in layouts accept (source_file, output_dir). input_schemas.json lists required MAT field names/types and reference dimensions; dimensions are illustrative where sample size is variable. No values are embedded. The layouts are:
+All eight functions in layouts accept (source_file, output_dir). input_schemas.json lists required MAT field names/types and reference dimensions; dimensions are illustrative where sample size is variable. No values are embedded. The layouts are:
 
 | Entry | Content |
 |---|---|
@@ -47,6 +46,5 @@ All nine functions in layouts accept (source_file, output_dir). input_schemas.js
 | reproduce_edfig15b | Joint/local/world PCA axes; display flips joint PC1 |
 | reproduce_suppfig1 | Word dictionary, variance and external-validity fits |
 | reproduce_suppfig2 | Traveling-participant deviation maps and calibration comparisons |
-| reproduce_suppfig4 | Relocation duration and the most frequent cross-province routes |
 
-For SI4, workflows/assemble.py computes the required fields from duration and origin/destination labels; pass the resulting source_data.mat to the dedicated plotter. For SI2, the same workflow produces layout fields for aligned shared centers; retaining extra nonshared centers requires separate descriptive heatmap rows. The joint cultural PCA generator is analyses/cultural_pca.py:joint_cultural_pca; supply gender-balanced province means, aligned country dimensions, the gender-balanced overall China sample mean and the China world-reference score. Sign orientation is fixed before plotting. Regression and bootstrap results supplied to plotters must come from the intended calculation branch; plotting does not recompute them.
+For SI2, the same workflow produces layout fields for aligned shared centers; retaining extra nonshared centers requires separate descriptive heatmap rows. The joint cultural PCA generator is analyses/cultural_pca.py:joint_cultural_pca; supply gender-balanced province means, aligned country dimensions, the gender-balanced overall China sample mean and the China world-reference score. Sign orientation is fixed before plotting. Regression and bootstrap results supplied to plotters must come from the intended calculation branch; plotting does not recompute them.

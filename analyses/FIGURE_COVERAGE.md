@@ -8,7 +8,7 @@ Paths are relative to the repository root. China individual cortical models, inc
 |---|---|---|
 | Figure 1 | `analyses/group_summaries.py`; `workflows/grid_overlap.py`; `figures/render_maps.py` | Residence longitude/latitude, province IDs; grid projection, clipping and boundary geometry are included |
 | Figure 2 | `analyses/cultural_pca.py`; `china/fit_china_mixed.m`; `analyses/resampling.py`: `snr_curve`; `analyses/map_statistics.py` | Cultural matrix, individual cortex and covariates, gradients, province residuals, spin indices |
-| Figure 3 | `china/fit_china_relocation.m`; `analyses/map_statistics.py`: `commonality`; `analyses/group_summaries.py`: `shared_roi_bootstrap` | Birth/destination culture, mover status, ROI membership and participant-level ROI measures |
+| Figure 3 | `china/fit_china_relocation.m`; `analyses/map_statistics.py`: `commonality`; `china/assemble_relocation_rois.m` and `workflows/special_statistics.py` (`relocation_bootstrap` for Fig. 3J) | Birth/destination culture, mover status, ROI membership and participant-level ROI measures |
 | Figure 4 | `china/fit_china_mediation.m`, `behavior_pcs.m`, `best_task_order.m`, `export_china_source.m` | Task metrics and directions, cortex, culture, covariates, gradient maps |
 | Figure 5 | `international/prepare_study_cortex.py`, `prepare_study_units.py`, `fig5_chain.py`; `figures/render_fig5.m` | Raw country/state cortex, batch/demographic records, named macros, unit culture, aligned spatial targets and rotations; see [Figure 5 inputs](../international/FIGURE5.md) |
 | Extended Data 1 | `analyses/psychometrics.py`; `analyses/cultural_pca.py`: `cronbach_alpha`; `analyses/group_summaries.py` | Item responses, grouping IDs, response-scale range; demographic and cortical measurements |
@@ -29,13 +29,12 @@ Paths are relative to the repository root. China individual cortical models, inc
 | Supplementary 1 | `analyses/run_word_pipeline.py`; `analyses/word_scores.py`; `analyses/cultural_pca.py`: `cronbach_alpha`; `analyses/map_statistics.py` | Raw daily keyword index workbook, province matching and external validity scores; cleaning and separate tightness/looseness PC1 calculations are included |
 | Supplementary 2 | `analyses/traveling_calibration.py`: `fit_predict` | Repeated traveling-participant cortical measurements aligned across sites and ROIs; cross-participant train/test pairing must be supplied |
 | Supplementary 3 | `simulation/generate_si3.m`, `export_si3_source.py`, `plot_si3.m` | Fully synthetic; complete reference realizations are included |
-| Supplementary 4 | workflows/assemble.py; figures/layouts/reproduce_suppfig4.m | Selected participant relocation duration and birth/destination province labels |
 
 `analyses/plot_matrix_results.m` exports scatter, matrix, mean/SEM and surface inputs to `.fig`. China and international examples have dedicated plotters. Panel-specific assembly and rendering commands are listed in the linked workflow guides.
 
 Dedicated assembly contracts and .fig rendering: [workflows/README.md](../workflows/README.md). The entries above describe upstream requirements; the workflow README specifies which panel components are assembled automatically.
 
-Reference meshes, geographic boundaries and nine dedicated original layouts are available via [figures/README.md](../figures/README.md).
+Reference meshes, geographic boundaries and eight dedicated original layouts are available via [figures/README.md](../figures/README.md).
 
 Specialized assembly, original-layout rendering and fitted-result bridges: [workflows/SPECIALIZED_INPUTS.md](../workflows/SPECIALIZED_INPUTS.md).
 

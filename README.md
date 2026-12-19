@@ -1,6 +1,14 @@
 # Analysis examples
 
-Bundled individual-level examples are synthetic. Study-input adapters process data supplied by the caller. The saved simulation reference files contain simulated observations and effects.
+[Science figure numbers and workflow keys](SCIENCE_FIGURES.md)
+
+The China, international and US examples use synthetic participants. The study-input adapters require locally supplied data. Keep participant files and derived individual measurements outside the repository.
+
+## Data included with the examples
+
+- [China](china/make_synthetic_china.m) and [international and US cohorts](international/run_example.py) generate demographic and cortical variables from random draws.
+- [ED2](simulation/generate_ed2.m) and [SI3](simulation/generate_si3.m) provide simulation references. In `simulation/reference/si3/raw/`, each of the three MAT files describes a simulation with 5,000 synthetic observations. Fields such as `vec_targ_real_M` and `clean_pool_real_C` derive from random group scores and permutations. The suffixes M and C refer to the two simulation designs.
+- `assets/` contains geographic boundaries, reference cortical meshes and atlas labels. JSON files under `workflows/` and `figures/` define names, layouts and input requirements.
 
 ## 1. Set up the extracted folder
 
@@ -37,7 +45,7 @@ MATLAB figures are saved without opening interactive windows. Use `openfig` or d
 
 Study-specific raw-input adapters and their commands are listed in [study workflows](workflows/study_inputs/README.md).
 
-Additional analysis functions and input contracts are in [analyses/README.md](analyses/README.md). The [figure-to-code map](analyses/FIGURE_COVERAGE.md) covers all five main figures, fifteen extended-data figures and four supplementary figures, with input requirements and processing, source-data and plotting entries.
+Additional analysis functions and input contracts are in [analyses/README.md](analyses/README.md). The [figure-to-code map](analyses/FIGURE_COVERAGE.md) covers all five main figures, fifteen extended-data figures and three supplementary figures with numerical workflows, with input requirements and processing, source-data and plotting entries.
 
 ## 2. Run the China example in MATLAB
 
@@ -146,9 +154,9 @@ python workflows/run_remaining_demo.py --output outputs/specialized
 python figures/run_layout_demo.py
 ```
 
-See [workflows/README.md](workflows/README.md) for the 24 figure-group input contracts, dedicated assembly routines, Webb final statistics and MATLAB panel rendering. Run `python workflows/run_figure_demo.py` to exercise all assembly routes with synthetic inputs.
+See [workflows/README.md](workflows/README.md) for the 23 figure-group input contracts, dedicated assembly routines, Webb final statistics and MATLAB panel rendering. Run `python workflows/run_figure_demo.py` to exercise all assembly routes with synthetic inputs.
 
-Reference surface meshes, geographic boundaries, nine dedicated layouts and their synthetic examples are documented in [figures/README.md](figures/README.md). Run `python figures/run_layout_demo.py` to generate their example inputs and geographic panels.
+Reference surface meshes, geographic boundaries, eight dedicated layouts and their synthetic examples are documented in [figures/README.md](figures/README.md). Run `python figures/run_layout_demo.py` to generate their example inputs and geographic panels.
 
 The [specialized workflows](workflows/SPECIALIZED_INPUTS.md) add 22 source-data routes, named model branches and result-file bridges. Run `python workflows/run_remaining_demo.py --output outputs/specialized`, then call MATLAB `render_workflow` for each generated figure directory.
 

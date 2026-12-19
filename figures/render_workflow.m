@@ -10,7 +10,7 @@ for k=1:numel(jobs)
  switch j.kind
   case 'native',render_panels(input,output_dir);
   case 'layout'
-   assert(ismember(j.function,{'reproduce_suppfig1','reproduce_suppfig2','reproduce_suppfig4','plot_fig2a','plot_fig2e_snr','plot_fig2e_replacement','reproduce_edfig15a','reproduce_edfig15b','plot_fig3jk_ed11b'}));
+   assert(ismember(j.function,{'reproduce_suppfig1','reproduce_suppfig2','plot_fig2a','plot_fig2e_snr','plot_fig2e_replacement','reproduce_edfig15a','reproduce_edfig15b','plot_fig3jk_ed11b'}));
    feval(j.function,input,output_dir);
   case 'surface'
    assert(~isempty(regexp(j.stem,'^[A-Za-z][A-Za-z0-9_]*$','once')));render_brain_map(input,fullfile(output_dir,j.stem));

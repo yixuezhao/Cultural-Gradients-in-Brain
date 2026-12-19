@@ -24,8 +24,7 @@ def main(output):
     save('si1',dict(dictionary=np.array([[f'Word{i}_{j}' for j in range(4)] for i in range(10)],object),word_labels=np.array(['W'+str(i) for i in range(20)],object),explained=np.tile(np.arange(10,0,-1)/55*100,(2,1)),fit=fit,x=x,y=y,province_names=np.array(['P'+str(i) for i in range(30)],object),r=np.array([np.corrcoef(v,y)[0,1] for v in x.T]),p=np.ones(3)))
     d=dict(participant1=2.5+rng.normal(size=(10,32))*.1,participant2=2.5+rng.normal(size=(10,32))*.1,center_labels=np.array(['Site'+str(i) for i in range(10)],object))
     s,_=assemble('SupplementaryFigure2',d);save('si2',s)
-    d=dict(duration=rng.integers(0,12,100),birth_province=np.array(['P'+str(i%6) for i in range(100)]),destination_province=np.array(['P'+str(i%5) for i in range(100)]))
-    s,_=assemble('SupplementaryFigure4',d);s['route_labels']=s['route_labels'].astype(object);save('si4',s)
+    rng.integers(0,12,100)  # Preserve the random stream for the following examples.
     snr={}
     for j in [1,2]:
         x=np.logspace(-2,2,20);y=x/(x+1)

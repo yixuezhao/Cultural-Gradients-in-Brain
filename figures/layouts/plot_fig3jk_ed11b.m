@@ -35,11 +35,12 @@ for ccc = 1:2
     x_fit = linspace(plot_min, plot_max, 100);
     plot(x_fit, normpdf(x_fit, mu, sigma), 'Color', [0.3 0.3 0.3], 'LineWidth', 0.85);
     ylim_curr = get(gca, 'YLim'); y_max_line = ylim_curr(2);
-    line([d.diff_treat_cross d.diff_treat_cross], [0 y_max_line], 'Color', '#b2182b', 'LineWidth', 0.85, 'LineStyle', '-');
-    line([d.diff_treat_same d.diff_treat_same], [0 y_max_line], 'Color', '#d6604d', 'LineWidth', 0.85, 'LineStyle', '--');
+    cross = line([d.diff_treat_cross d.diff_treat_cross], [0 y_max_line], 'Color', '#b2182b', 'LineWidth', 0.85, 'LineStyle', '-');
+    same = line([d.diff_treat_same d.diff_treat_same], [0 y_max_line], 'Color', 'black', 'LineWidth', 0.85, 'LineStyle', '--');
+    legend([cross, same], {'H→L − L→H', 'H→H − L→L'}, 'Location', 'best', 'Box', 'off', 'FontSize', 9);
     title({sprintf('\\fontsize{8}\\rm%s', pc_title), ...
-        ['\fontsize{6}\rm Cross p=' sprintf('%.3f', d.p_val_cross) ', Same p=' sprintf('%.3f', d.p_val_same)]}, 'Interpreter', 'tex');
-    xlabel(['\fontsize{5} \rm Difference of (Pos-Neg) Differences' newline '[(Pos-Neg)_{High} - (Pos-Neg)_{Low}]']);
+        ['\fontsize{6}\rm Cross p=' sprintf('%.4f', d.p_val_cross) ', Same p=' sprintf('%.4f', d.p_val_same)]}, 'Interpreter', 'tex');
+    xlabel('\Delta d (positive minus negative)');
     xlim([plot_min, plot_max]);
     set(gca, 'TickDir', 'out', 'LineWidth', 0.85, 'FontSize', 8, 'TickLength', 4*[0.01 0.025], 'YColor', 'none', 'Box', 'off');
     figure('Name', sprintf('%s - Single Axis Forest', pc_title), 'Color', 'w', 'Position', [100 400 0.8*0.8*450 0.9*400]);

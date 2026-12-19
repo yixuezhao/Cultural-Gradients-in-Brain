@@ -43,7 +43,7 @@ for j=1:3
  xspan=range(d.x(:,j));yspan=range(d.y);assert(xspan>0&&yspan>0);
  xlim(ax,[min(d.x(:,j))-.12*xspan,max(d.x(:,j))+.12*xspan]);ylim(ax,[min(d.y)-.15*yspan,max(d.y)+.20*yspan]);box(ax,'off');set(ax,'TickDir','out');
 end
-for item={{'a',[.015 .94 .03 .04]},{'b',[.39 .94 .03 .04]},{'c',[.015 .45 .03 .04]}}
+for item={{'A',[.015 .94 .03 .04]},{'B',[.39 .94 .03 .04]},{'C',[.015 .45 .03 .04]}}
  q=item{1};annotation(f,'textbox',q{2},'String',q{1},'EdgeColor','none','FontSize',16);
 end
 if ~isfolder(output_dir),mkdir(output_dir);end

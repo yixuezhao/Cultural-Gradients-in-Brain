@@ -162,54 +162,6 @@
       "type": "float64"
     }
   },
-  "reproduce_suppfig4": {
-    "n": {
-      "shape": [],
-      "type": "int32"
-    },
-    "years": {
-      "shape": [
-        25
-      ],
-      "type": "int32"
-    },
-    "counts": {
-      "shape": [
-        25
-      ],
-      "type": "int64"
-    },
-    "median": {
-      "shape": [],
-      "type": "float64"
-    },
-    "iqr": {
-      "shape": [
-        2
-      ],
-      "type": "float64"
-    },
-    "route_labels": {
-      "shape": [
-        15
-      ],
-      "type": "object"
-    },
-    "route_counts": {
-      "shape": [
-        15,
-        4
-      ],
-      "type": "int32"
-    },
-    "route_percentages": {
-      "shape": [
-        15,
-        4
-      ],
-      "type": "float64"
-    }
-  },
   "plot_fig2e_snr": {
     "pc1_x": {
       "shape": [

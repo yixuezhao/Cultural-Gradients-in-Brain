@@ -13,7 +13,7 @@ addpath('figures');
 render_panels('outputs/figure_demo/Figure2/panels.mat','outputs/figures');
 ```
 
-Each figure gets source_data.npz, source_data.mat, panels.mat and a panel field inventory. The demo runs all 24 figure groups with generated data and 24 draws. Demo spin-index arrays are only interface fixtures, not spatial nulls for empirical inference. Run the relevant upstream model before assembling its source data. Panel layouts and input requirements are listed below.
+Each figure gets source_data.npz, source_data.mat, panels.mat and a panel field inventory. The demo runs all 23 figure groups with generated data and 24 draws. Demo spin-index arrays are only interface fixtures, not spatial nulls for empirical inference. Run the relevant upstream model before assembling its source data. Panel layouts and input requirements are listed below.
 
 Additional figure-specific assembly, model bridges and full-layout rendering are documented in [SPECIALIZED_INPUTS.md](SPECIALIZED_INPUTS.md). Run `python workflows/run_remaining_demo.py` for all 22 specialized routes.
 
@@ -111,9 +111,6 @@ participant1 and participant2 [C,R], center_labels [C]. Both matrices must be al
 
 components [C], statistics [C,S], series_labels [S]. For complete synthetic source data and the dedicated plotter use simulation/generate_si3.m, export_si3_source.py and plot_si3.m.
 
-### SupplementaryFigure4
-
-duration [N] in integer years, birth_province [N] and destination_province [N], filtered to the intended relocation sample. Calculates duration counts, median/IQR and up to 15 cross-province routes by duration bin. Use figures/layouts/reproduce_suppfig4.m for the full layout.
 
 ## Webb final statistics
 

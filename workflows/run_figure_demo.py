@@ -24,7 +24,7 @@ word_counts=word_rng.integers(20,500,(G,20));word_frequency=word_counts/word_cou
 tightness,_=pc1_score(word_frequency[:,:10]);looseness,_=pc1_score(word_frequency[:,10:])
 d.update(word_scores=np.c_[tightness-looseness,tightness,looseness],score_labels=np.array(['PC1 difference','Tightness PC1','Looseness PC1']))
 
-d.update(duration=rng.integers(0,10,N),birth_province=np.array(['P'+str(i%6) for i in range(N)]),destination_province=np.array(['P'+str(i%5) for i in range(N)]))
+rng.integers(0,10,N)  # Preserve the random stream for the following examples.
 for key in ['SAaxis','mode2_display','xu_evo','reardon_dev','intervar','cogPC1','myelin','gene_PC1','fcgradient1']:d[key]=rng.normal(size=R)
 d.update(china_dimension_effects=rng.normal(size=(R,6)),nations_dimension_effects=rng.normal(size=(R,6)),china_dimension_nulls=rng.normal(size=(24,R,6)),nations_dimension_nulls=rng.normal(size=(24,R,6)),gradient_labels=np.array(['Gradient'+str(i+1) for i in range(6)]))
 for figure in FIGURES:
