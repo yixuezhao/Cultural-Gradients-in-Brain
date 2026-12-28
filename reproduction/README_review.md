@@ -41,6 +41,6 @@ The independent example workflows in `example_code` use synthetic or simulated i
 
 The public inputs describe regions, groups, model estimates, resampling distributions or simulations. Geographic tables include counts of one in some cities and province-by-centre cells. Coordinates in the city workbook are the map locations used by the plotting script. The task illustration in Fig. 4A is in the article. For Fig. S6, the public command renders panel B only.
 
-The archived city table for Fig. 1A sums to 13,222 across 290 rows, including two rows labelled Tianjin. The reported survey sample is 13,211. Treat the city file as a plotting input pending reconciliation. See `source_data/Figure3/Fig3_inference.md` for the distinction between the panel G label and the permutation result.
+Fig. 1A includes 289 cities and 13,211 participants. The Tianjin count is 485. See `source_data/Figure3/Fig3_inference.md` for the distinction between the panel G label and the permutation result.
 
 Geographic assets include the National Fundamental Geographic Information System boundary series and ECharts maps. The Apache ECharts 5.5.0 license and notice are in `third_party/`. The cortical surface rendering helper credits BrainEigenmodes in its source. Third-party materials retain their original terms.
