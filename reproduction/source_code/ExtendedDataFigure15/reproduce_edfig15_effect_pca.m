@@ -1,0 +1,3 @@
+function reproduce_edfig15_effect_pca
+reproduce_edfig15_china_templates;
+end

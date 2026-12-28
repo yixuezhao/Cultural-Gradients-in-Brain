@@ -1,0 +1,25 @@
+﻿science,group,nature,title,baseline_page,artwork,plotting_code,source_data
+1,Figure1,Fig. 1,Geographic distributions in the China cohort.,43,,source_code/Figure1,source_data/Figure1
+2,Figure2,Fig. 2,Cultural modulatory effects on cortical thickness align with the primary hierarchical axes of cortical organization.,44,,source_code/Figure2,source_data/Figure2
+3,Figure3,Fig. 3,Cultural environment changes during young adulthood remould cultural gradients.,46,Science_Figures/Fig_3/Fig_3.png,source_code/Figure3,source_data/Figure3
+4,Figure4,Fig. 4,The cross-task cognitively hierarchical structure of the mediation effects through the culture-brain-behaviour indirect pathway aligns with the primary cortical gradients.,48,,source_code/Figure4,source_data/Figure4
+5,Figure5,Fig. 5,Common cultural gradients in the international and US cohorts.,49,,source_code/Figure5,source_data/Figure5
+S1,ExtendedDataFigure1,Extended Data Fig. 1,Demographics and regional variation in culture and brain morphology in the China cohort.,83,,source_code/ExtendedDataFigure1,source_data/ExtendedDataFigure1
+S2,ExtendedDataFigure15,Extended Data Fig. 15,Cross-cohort cultural PCA and unsupervised cortical effect PCA.,84,,source_code/ExtendedDataFigure15,source_data/ExtendedDataFigure15
+S3,SupplementaryFigure1,Supplementary Fig. 1,Independent language-based validation of provincial tightness–looseness across 31 provinces in China.,85,,source_code/SupplementaryFigure1,source_data/SupplementaryFigure1
+S4,ExtendedDataFigure9,Extended Data Fig. 9,"Robustness checks of spatial patterns of cultural effects on the sampling variation across the China, international and US cohorts.",86,,source_code/ExtendedDataFigure9,source_data/ExtendedDataFigure9
+S5,ExtendedDataFigure2,Extended Data Fig. 2,Removal of components constituting the centre-specific artefact subspace.,87,,source_code/ExtendedDataFigure2,source_data/ExtendedDataFigure2
+S6,SupplementaryFigure2,Supplementary Fig. 2,Regional heterogeneity and cross-participant scanner calibration.,88,,source_code/SupplementaryFigure2,source_data/SupplementaryFigure2
+S7,SupplementaryFigure3,Supplementary Fig. 3,Recovery of cultural cortical patterns under multiple additive scanner-artefact sources.,89,,source_code/SupplementaryFigure3,source_data/SupplementaryFigure3
+S8,ExtendedDataFigure3,Extended Data Fig. 3,Canonical brain gradients used for spatial alignments.,90,,source_code/ExtendedDataFigure3,source_data/ExtendedDataFigure3
+S9,ExtendedDataFigure7,Extended Data Fig. 7,"Specificity checks for cultural effects associated with geometric modes, cultural PC3, and cultural effects on surface area and volume.",91,,source_code/ExtendedDataFigure7,source_data/ExtendedDataFigure7
+S10,ExtendedDataFigure4,Extended Data Fig. 4,Vertex-level cultural effects and cultural gradients.,92,,source_code/ExtendedDataFigure4,source_data/ExtendedDataFigure4
+S11,ExtendedDataFigure6,Extended Data Fig. 6,Validations of cultural effects using RSA.,93,,source_code/ExtendedDataFigure6,source_data/ExtendedDataFigure6
+S12,ExtendedDataFigure5,Extended Data Fig. 5,Validation of cultural effects using culture-protected ComBat harmonization in the China cohort.,94,,source_code/ExtendedDataFigure5,source_data/ExtendedDataFigure5
+S13,ExtendedDataFigure8,Extended Data Fig. 8,"Historical rice–wheat ecology, cultural dimensions and cortical morphology.",95,,source_code/ExtendedDataFigure8,source_data/ExtendedDataFigure8
+S14,ExtendedDataFigure11,Extended Data Fig. 11,Regional cortical thickness contrasts associated with cultural reversals.,96,,source_code/ExtendedDataFigure11,source_data/ExtendedDataFigure11
+S15,,Supplementary Fig. 5,From task-specific effects to cortical gradient alignment.,97,Science_Figures/Fig_S15/Fig_S15.png,,
+S16,ExtendedDataFigure12,Extended Data Fig. 12,Validation of cross-task cognitively hierarchical structure of the mediation effects using linear regression.,98,,source_code/ExtendedDataFigure12,source_data/ExtendedDataFigure12
+S17,ExtendedDataFigure14,Extended Data Fig. 14,Cultural effects derived from the six Hofstede VSM dimensions in the China cohort.,99,,source_code/ExtendedDataFigure14,source_data/ExtendedDataFigure14
+S18,ExtendedDataFigure13,Extended Data Fig. 13,Comparisons of individual cultural effects between the cohorts of China and nations worldwide.,100,,source_code/ExtendedDataFigure13,source_data/ExtendedDataFigure13
+S19,ExtendedDataFigure10,Extended Data Fig. 10,Sensitivity of cortical cultural-effect maps by leave-one-out tests.,101,,source_code/ExtendedDataFigure10,source_data/ExtendedDataFigure10

@@ -1,0 +1,12 @@
+pandas
+openpyxl
+numpy
+scipy
+matplotlib
+pyecharts
+h5py
+pyshp
+playwright
+lxml
+PyMuPDF
+Pillow>=9.1
