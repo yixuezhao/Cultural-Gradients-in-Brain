@@ -25,7 +25,7 @@ Shared statistical and surface entries are grouped under `native_statistics`:
 reproduce_all({'native_statistics'});
 ```
 
-Figures use Arial 8 pt axes and 0.75 pt line widths. See `panel_coverage.csv` for source tables. Data S1 is supplied separately.
+Figures use Arial 8 pt axes and 0.75 pt line widths. See `panel_coverage.csv` for source tables. Survey sources and item identifiers for the six VSM dimensions are listed in Table S17 at the end of the Supplementary Materials.
 
 ## Geographic SVG/PNG exports
 

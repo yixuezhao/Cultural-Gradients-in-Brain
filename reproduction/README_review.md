@@ -34,7 +34,7 @@ python source_code/ExtendedDataFigure2/reproduce_edfig2a_unified.py --svg-only
 
 `source_data/PlottingInputs` contains packed group-level statistics and spatial arrays shared by several plots. Most brain maps use 308 cortical regions. Fig. S10 uses fsaverage5 with 10,242 vertices per hemisphere, left followed by right. The two fig. S6 travelling-participant thickness matrices, site-by-ROI deviations and participant-specific errors are restricted. The source archive includes the between-participant correlation for each of 25 shared centres (panel B). Panel D describes the fitted calibration functions. Fig. S15 is a workflow schematic. Fig. S1E supplies the demographic values displayed on the submitted plate. Their original cohort selection is under verification.
 
-The independent example workflows in `example_code` use synthetic or simulated inputs. The same examples are available in the [tagged repository](https://github.com/z-collab-max/Cultural-Gradients-in-Brain/tree/science-2026-12-28). The figure-specific scripts and observed group summaries are supplied with these archives. The manuscript includes the numbered supplementary tables, and the questionnaire workbook accompanies it separately as Data S1.
+The independent example workflows in `example_code` use synthetic or simulated inputs. The same examples are available in the [tagged repository](https://github.com/z-collab-max/Cultural-Gradients-in-Brain/tree/science-2026-12-28). The figure-specific scripts and observed group summaries are supplied with these archives. Survey sources and item identifiers for the six VSM dimensions are listed in Table S17 at the end of the Supplementary Materials.
 
 
 ## Scope of the release
