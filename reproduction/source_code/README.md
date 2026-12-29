@@ -41,7 +41,7 @@ python source_code/Figure5/export_map_previews.py
 python source_code/ExtendedDataFigure2/reproduce_edfig2a_unified.py
 ```
 
-The Figure 5 preview exporter uses Microsoft Edge through Playwright. HTML maps and SVG/PNG previews are saved under `validation/reproduced`. The ED2 unified geography script accepts `--svg-only` to export SVG without a browser.
+The Figure 1 and Figure 5 preview exporters use Playwright with Microsoft Edge, Google Chrome or bundled Chromium. HTML maps and SVG/PNG previews are saved under `validation/reproduced`. The ED2 unified geography script accepts `--svg-only` to export SVG without a browser.
 
 Most permutation and spin annotations use the proportion of finite null draws satisfying `abs(null) >= abs(observed)`, without a +1 correction. For Figure 3B and the province-permutation tests in Figure 3E–G, the two-sided p value is twice the smaller empirical tail proportion, including ties, capped at 1. Figure 4's PC2 task-order target retains its upper-tail definition; replacement retains its lower-tail definition; bootstrap retains its own definition. In ED13 heatmaps, culture-involving pairs use the maximum of the spin and permutation p values, while reference-gradient pairs use spin alone. Stars denote p < .05 (*), p < .01 (**), and p < .001 (***).
 

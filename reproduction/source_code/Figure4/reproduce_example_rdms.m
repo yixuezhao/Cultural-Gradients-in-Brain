@@ -2,6 +2,7 @@ function reproduce_example_rdms
 here=fileparts(mfilename('fullpath'));P=fileparts(fileparts(here));
 addpath(fullfile(P,'source_code','native_statistics'));
 out=fullfile(P,'validation','reproduced','Figure4');
+if ~isfolder(out),mkdir(out);end
 for key={'behavior','PC1','PC2'}
  d=load(fullfile(P,'source_data','Figure4',['Fig4_' key{1} '_example_RDMs.mat']));
  f=figure('Position',[100 100 400 630],'Color','white','Visible','off');

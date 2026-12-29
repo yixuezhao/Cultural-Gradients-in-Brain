@@ -95,6 +95,7 @@ box off;
 
 
 out=fullfile(package,'validation','reproduced','ExtendedDataFigure15');
+if ~isfolder(out),mkdir(out);end
 publication_export('savefig',fig,fullfile(out,'EDFig15b_joint_PCA_26nations.fig'));
 publication_export('exportgraphics',fig,fullfile(out,'EDFig15b_joint_PCA_26nations.png'),'Resolution',250);
 print(fig,fullfile(out,'EDFig15b_joint_PCA_26nations.svg'),'-dsvg','-painters');close(fig);

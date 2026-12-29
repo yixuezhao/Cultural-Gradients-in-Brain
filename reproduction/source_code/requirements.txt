@@ -10,3 +10,4 @@ playwright
 lxml
 PyMuPDF
 Pillow>=9.1
+reportlab

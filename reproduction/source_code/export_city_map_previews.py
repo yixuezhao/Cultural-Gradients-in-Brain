@@ -1,9 +1,15 @@
-"""Export the packaged Figure 1 city maps to SVG and PNG using Microsoft Edge."""
+"""Export the packaged Figure 1 city maps to SVG and PNG using Chromium."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 out=Path(__file__).resolve().parents[1]/'validation/reproduced'
 with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True,channel='msedge')
+    for channel in ('msedge', 'chrome', None):
+        try:
+            browser=p.chromium.launch(headless=True, channel=channel)
+            break
+        except Error:
+            if channel is None:
+                raise
     page=browser.new_page(viewport={'width':1820,'height':930})
     page.route('http://**/*',lambda route:route.abort())
     page.route('https://**/*',lambda route:route.abort())

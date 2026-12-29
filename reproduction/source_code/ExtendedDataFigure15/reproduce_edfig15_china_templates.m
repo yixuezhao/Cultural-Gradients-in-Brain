@@ -1,6 +1,7 @@
 function reproduce_edfig15_china_templates
 here=fileparts(mfilename('fullpath'));package=fileparts(fileparts(here));D=load(fullfile(package,'source_data','ExtendedDataFigure15','EDFig15_china_effect_PCA.mat'));
 out=fullfile(package,'validation','reproduced','ExtendedDataFigure15');
+if ~isfolder(out),mkdir(out);end
 for pc=1:2
  name=sprintf('China_Hof6_Scatter_Effect_PC%d_vs_Culture_PC%d_Effect',pc,pc);
  f=openfig(fullfile(here,'templates',[name '.fig']),'invisible');h=findall(f,'Type','scatter');assert(numel(h)==1);

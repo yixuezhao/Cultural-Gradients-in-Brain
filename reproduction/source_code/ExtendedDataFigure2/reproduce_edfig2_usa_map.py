@@ -2,7 +2,7 @@
 """
 USA counterpart of draw_nations_maps_echarts.py: subject-distribution pie
 map + scanning-site star map for the USA Combined Cohort
-(18 states, N=1504, 38 datasets; every state's subjects were all scanned
+(18 states, N=1457, 38 datasets; every state's subjects were all scanned
 at ONE site, so pies and stars fully overlap).
 
 Basemap: white states with gray borders, matching the China-map

@@ -285,11 +285,11 @@ def update_bk(rows):
     shapepath(g,pc+'bin %d n=%d'%(j+1,n),[point(lo,0),point(lo,n),point(hi,n),point(hi,0)],fill='E7E6E6')
   shapepath(g,pc+'fitted normal curve',[point(u/10,freq(u/10))for u in range(-83,70)],stroke='4D4D4D',lw=.45)
   shapepath(g,pc+'observed Z %.6f'%row['z'],[point(row['z'],0),point(row['z'],1.05*cap)],stroke='C00000',lw=.71)
-  lab=[5392,3341][i];newlab(lab,'= %.4f'%row['p'] if row['ntail'] else '< 0.001')
+  lab=[5392,3341][i];newlab(lab,'= %.4f'%row['p'] if row['ntail'] else '≈ 0')
   for k,x,wid in zip(([5390,5391,5392] if i==0 else [3339,3340,3341]),[zero-24,zero-18,zero-6],[8.6,11.65,30.9]):
-   pos(k,x=x,w=wid)
+   pos(k,x=x,w=479748*loc[str(k)][5] if k==3341 and not row['ntail'] else wid)
    for t in el(k).iter(A+'bodyPr'):t.set('wrap','none')
-  for k,word in zip(([5370,5372] if not i else [3325,3327]),['Same province','Different provinces']):
+  for k,word in zip(([5370,5372] if not i else [3325,3327]),['Homestayers','Relocators']):
    next(el(k).iter(A+'t')).text=word
    pos(k,x=loc[str(k)][1]-(17 if not i else 6),w=96)
    for v in el(k).iter(A+'rPr'):v.set('sz','650')
@@ -324,8 +324,8 @@ def update_bk(rows):
  for k,c in [(288,'8DA1C6'),(289,'E6A094'),(290,'4163A0'),(291,'D6604D')]:
   next(el(k)[1].iter(A+'srgbClr')).set('val',c)
 
- for k in [8126,11809]:newlab(k,'Same − different provinces')
- newlab(11800,'Cultural gradient difference by province at recruitment')
+ for k in [8126,11809]:newlab(k,'Homestayers − relocators')
+ newlab(11800,'Cultural gradient difference by province of residence')
  for k in [8126,11809,11800]:
   for t in el(k).iter(A+'bodyPr'):t.set('wrap','none')
 

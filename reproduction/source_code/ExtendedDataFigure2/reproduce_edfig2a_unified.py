@@ -1,24 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Create one publication-style 2 x 3 map figure for all three cohorts.
-
-Columns: China | multinational | United States
-Rows:    scanning centers | participant origins
-
-The China participant map is a mixed-center pie map.  The multinational
-and USA participant maps are one-to-one with the scanning-center map.
-
-The primary output is vector SVG.  If Chrome/Edge is installed, matching
-PNG and PDF files are also exported automatically in headless mode.
-
-Required Python packages: numpy, h5py
-All geographic data are local.  In particular, the China panels use the
-National Fundamental Geographic Information System ``bou`` series that
-was already used by figure2_supp_center_geo_and_birth_geo.m.  The world
-panels use the locally audited China-recognized world GeoJSON and its
-nine-dash-line sidecar.  No online basemap or silent fallback is used.
+"""Science Fig. S5A. Map participant origins using aggregate counts.
+The map symbols are positioned at fixed geographic anchors. Province totals
+are based on coded birthplace, not nearest coordinates.
 """
-
 from __future__ import annotations
 
 import argparse
@@ -57,7 +42,7 @@ DEFAULT_CHINA_PROV_LINE = DATA / 'china_prov_line.shp'
 DEFAULT_CHINA_NAT_LINE = DATA / 'china_nat_line.shp'
 DEFAULT_SIM_OVERLAP_80 = DEFAULT_SIM_OVERLAP_100 = DATA / 'map_aggregates.json'
 
-WIDTH, HEIGHT = 2400, 1210
+WIDTH, HEIGHT = 2400, 730
 BG = "#FFFFFF"
 LAND = "#F7F7F3"
 COAST = "#7E858B"
@@ -897,7 +882,7 @@ def render_figure(args) -> tuple[Path, dict]:
         args.china_prov_line, args.china_nat_line,
     ])
 
-    print("Loading China cohort and assigning birth coordinates to provinces ...")
+    print("Loading cohort aggregates by recorded birthplace ...")
     china = load_china_data(args.brain_mat, args.china_prov_poly)
     nations = load_nations(args.nations_csv)
     usa = load_usa(args.usa_csv)
@@ -920,23 +905,32 @@ def render_figure(args) -> tuple[Path, dict]:
     unit = usable / 3.55
     col_w = [unit, 1.55 * unit, unit]
     col_x = [left, left + col_w[0] + gap, left + col_w[0] + gap + col_w[1] + gap]
-    row_y, panel_h = [102, 612], 466
-    panels = [[(col_x[c], row_y[r], col_w[c], panel_h) for c in range(3)] for r in range(2)]
+    row_y, panel_h = [188], 466
+    panels = [[(col_x[c], row_y[r], col_w[c], panel_h) for c in range(3)] for r in range(len(row_y))]
     plot_rects = [[(x + 6, y + 8, w - 12, h - 28) for (x, y, w, h) in row] for row in panels]
 
     svg = Svg(WIDTH, HEIGHT)
     svg.text(WIDTH / 2, 35, "Scanning centers and participant geographic distributions",
              size=25, weight="bold")
-    headers = ["China cohort", "Multinational cohort", "United States cohort"]
-    for c, title in enumerate(headers):
-        svg.text(col_x[c] + col_w[c] / 2, 73, title, size=22, weight="bold")
+    counts = np.asarray(china["counts"])
+    if counts.shape != (30,29) or not np.array_equal(counts.sum(axis=1), china["totals"]) or counts.sum()!=china["n"] or china["n"]!=5488:
+        raise ValueError("S5A: inconsistent China counts")
+    headers = [("China cohort", f"{len(china['center_ids'])} centers", f"N = {china['n']:,}; birth-province pies (mixed centers)")]
+    for records, label, unit, expected in [(nations, "Cross-national cohort", "countries", (26,78,3273)), (usa, "US cohort", "states", (18,38,1457))]:
+        groups, batches, total = len(records), sum(q["sites"] for q in records), sum(q["n"] for q in records)
+        if (groups,batches,total) != expected:
+            raise ValueError(f"S5A: inconsistent counts in {label}")
+        headers.append((label, f"{groups} {unit}; {batches} datasets", f"N = {total:,}; one-to-one with centers"))
+    for j, lines in enumerate(headers):
+        for line, yy, size in zip(lines,[88,139,173],[31,26,26]):
+            svg.text(col_x[j] + col_w[j]/2, yy, line, size=size)
 
     # ------------------------------- China maps
     cn_project = lambda lo, la: albers(lo, la, 105, 0, 25, 47)
     cn_bounds = projected_bounds(cn_project, (73, 136), (16, 54))
-    cn_vps = [Viewport(plot_rects[r][0], cn_bounds, pad=5) for r in range(2)]
+    cn_vps = [Viewport(plot_rects[r][0], cn_bounds, pad=5) for r in range(len(panels))]
     cn_filter = lambda b: not (b[2] < 72 or b[0] > 137 or b[3] < 15 or b[1] > 55)
-    for r in range(2):
+    for r in range(len(panels)):
         vp, pr = cn_vps[r], plot_rects[r][0]
         fill_paths = shapefile_paths(china["province_shapes"], vp, cn_project,
                                      close=True, fill=LAND, stroke="none", sw=0,
@@ -949,28 +943,14 @@ def render_figure(args) -> tuple[Path, dict]:
             nat_lines, vp, cn_project, close=False, fill="none", stroke=COAST,
             sw=1.05, bbox_filter=cn_filter))
 
-    # China scanning centers: only exact overlaps are spread, with leader lines.
-    s_lon, s_lat, t_lon, t_lat = spread_duplicate_points(
-        china["center_lon"], china["center_lat"]
-    )
-    tx, ty = cn_project(t_lon, t_lat)
-    sx, sy = cn_project(s_lon, s_lat)
-    ptx, pty = cn_vps[0].map(tx, ty)
-    psx, psy = cn_vps[0].map(sx, sy)
-    for x0, y0, x1, y1 in zip(ptx, pty, psx, psy):
-        if math.hypot(x1 - x0, y1 - y0) > 2:
-            svg.line(x0, y0, x1, y1, sw=.8)
-    for x, y, color in zip(psx, psy, cn_colors):
-        svg.star(x, y, 10.0, color, sw=.85)
-
     # China participant pies by birth province.
     x, y = cn_project(china["prov_lon"], china["prov_lat"])
-    px, py = cn_vps[1].map(x, y)
+    px, py = cn_vps[0].map(x, y)
     for xx, yy, row, total in zip(px, py, china["counts"], china["totals"]):
         svg.pie(xx, yy, subject_radius(int(total), int(max_n)), row / row.sum(), cn_colors)
 
     # South China Sea insets (same recognized boundary source, both rows).
-    for r in range(2):
+    for r in range(len(panels)):
         pr = plot_rects[r][0]
         # Keep the inset mostly outside the mainland footprint while still
         # staying inside the inter-column gutter.
@@ -996,8 +976,8 @@ def render_figure(args) -> tuple[Path, dict]:
 
     # ------------------------------- Multinational world maps
     world_bounds = projected_bounds(robinson, (-180, 180), (-60, 85))
-    world_vps = [Viewport(plot_rects[r][1], world_bounds, pad=3) for r in range(2)]
-    for r in range(2):
+    world_vps = [Viewport(plot_rects[r][1], world_bounds, pad=3) for r in range(len(panels))]
+    for r in range(len(panels)):
         collection = geojson_paths(world, world_vps[r], robinson,
                                    fill=LAND, stroke=ADMIN, sw=.56)
         draw_path_collection(svg, plot_rects[r][1], collection)
@@ -1014,21 +994,18 @@ def render_figure(args) -> tuple[Path, dict]:
     nlon = np.asarray([d["lon"] for d in nations])
     nlat = np.asarray([d["lat"] for d in nations])
     nx, ny = robinson(nlon, nlat)
-    for r in range(2):
+    for r in range(len(panels)):
         px, py = world_vps[r].map(nx, ny)
         for i, (xx, yy) in enumerate(zip(px, py)):
-            if r == 0:
-                svg.star(xx, yy, 8.2, nation_colors[i], sw=.75, opacity=.94)
-            else:
-                rr = subject_radius(nations[i]["n"], int(max_n)) * .78
-                svg.circle(xx, yy, rr + .4, "none", stroke="#555D63", sw=.55)
-                svg.circle(xx, yy, rr, nation_colors[i], stroke="#FFFFFF", sw=1.3, opacity=.94)
+            rr = subject_radius(nations[i]["n"], int(max_n)) * .78
+            svg.circle(xx, yy, rr + .4, "none", stroke="#555D63", sw=.55)
+            svg.circle(xx, yy, rr, nation_colors[i], stroke="#FFFFFF", sw=1.3, opacity=.94)
 
     # Europe insets: enlarged and gently repelled, with leader lines to the
     # true locations.  This solves the dense Europe cluster without cropping
     # the global context.
     europe_idx = [i for i, d in enumerate(nations) if -12 <= d["lon"] <= 32 and 35 <= d["lat"] <= 62]
-    for r in range(2):
+    for r in range(len(panels)):
         pr = plot_rects[r][1]
         inset_rect = (pr[0] + pr[2] * .37, pr[1] + pr[3] * .52, pr[2] * .34, pr[3] * .44)
         ep_bounds = projected_bounds(europe_proj, (-12, 32), (35, 62))
@@ -1046,7 +1023,7 @@ def render_figure(args) -> tuple[Path, dict]:
         ex, ey = europe_proj(nlon[europe_idx], nlat[europe_idx])
         axx, ayy = evp.map(ex, ey)
         radii = np.asarray([
-            9.0 if r == 0 else subject_radius(nations[i]["n"], int(max_n)) * .74
+            subject_radius(nations[i]["n"], int(max_n)) * .74
             for i in europe_idx
         ])
         rxx, ryy = repel_pixels(axx, ayy, radii, inset_rect)
@@ -1054,11 +1031,8 @@ def render_figure(args) -> tuple[Path, dict]:
             if math.hypot(x1 - x0, y1 - y0) > 1.5:
                 svg.line(x0, y0, x1, y1, stroke=LEADER, sw=.7, opacity=.9)
         for k, i in enumerate(europe_idx):
-            if r == 0:
-                svg.star(rxx[k], ryy[k], radii[k], nation_colors[i], sw=.7)
-            else:
-                svg.circle(rxx[k], ryy[k], radii[k] + .35, "none", stroke="#555D63", sw=.5)
-                svg.circle(rxx[k], ryy[k], radii[k], nation_colors[i], stroke="#FFFFFF", sw=1.2)
+            svg.circle(rxx[k], ryy[k], radii[k] + .35, "none", stroke="#555D63", sw=.5)
+            svg.circle(rxx[k], ryy[k], radii[k], nation_colors[i], stroke="#FFFFFF", sw=1.2)
         # A final square-corner frame is more reliable than a sub-pixel
         # rounded rectangle in PowerPoint's SVG renderer.
         svg.rect(*inset_rect, fill="none", stroke="#858D93", sw=1.4)
@@ -1066,12 +1040,12 @@ def render_figure(args) -> tuple[Path, dict]:
     # ------------------------------- USA maps
     usa_project = lambda lo, la: albers(lo, la, -96, 23, 29.5, 45.5)
     usa_bounds = projected_bounds(usa_project, (-126, -66), (24, 50))
-    usa_vps = [Viewport(plot_rects[r][2], usa_bounds, pad=5) for r in range(2)]
+    usa_vps = [Viewport(plot_rects[r][2], usa_bounds, pad=5) for r in range(len(panels))]
     lower48_filter = lambda pts: (
         pts[:, 0].max() >= -126 and pts[:, 0].min() <= -65
         and pts[:, 1].max() >= 23 and pts[:, 1].min() <= 51
     )
-    for r in range(2):
+    for r in range(len(panels)):
         draw_path_collection(svg, plot_rects[r][2], geojson_paths(
             usa_geo, usa_vps[r], usa_project, fill=LAND, stroke=ADMIN, sw=.78,
             region_filter=lower48_filter))
@@ -1079,32 +1053,17 @@ def render_figure(args) -> tuple[Path, dict]:
     ulon = np.asarray([d["lon"] for d in usa])
     ulat = np.asarray([d["lat"] for d in usa])
     ux, uy = usa_project(ulon, ulat)
-    for r in range(2):
+    for r in range(len(panels)):
         px, py = usa_vps[r].map(ux, uy)
         for i, (xx, yy) in enumerate(zip(px, py)):
-            if r == 0:
-                svg.star(xx, yy, 10.0, usa_colors[i], sw=.85)
-            else:
-                rr = subject_radius(usa[i]["n"], int(max_n))
-                svg.circle(xx, yy, rr + .4, "none", stroke="#555D63", sw=.55)
-                svg.circle(xx, yy, rr, usa_colors[i], stroke="#FFFFFF", sw=1.4)
+            rr = subject_radius(usa[i]["n"], int(max_n))
+            svg.circle(xx, yy, rr + .4, "none", stroke="#555D63", sw=.55)
+            svg.circle(xx, yy, rr, usa_colors[i], stroke="#FFFFFF", sw=1.4)
 
-    # Consistent color-direction guides and one shared size/composition key.
-    add_gradient_key(svg, panels[1][0], "South", "North")
-    add_gradient_key(svg, panels[1][1], "West", "East")
-    add_gradient_key(svg, panels[1][2], "West", "East")
-    legend_y = 1160
-    legend_x = WIDTH / 2 - 270
-    svg.text(legend_x - 20, legend_y + 5, "Participant N:", size=14,
-             anchor="end", weight="bold", fill=MUTED)
-    cursor = legend_x
-    for n in (10, 100, 1000):
-        rr = subject_radius(n, int(max_n))
-        svg.circle(cursor + rr, legend_y, rr, "#D5DEE0", stroke="#697178", sw=.75)
-        svg.text(cursor + 2 * rr + 8, legend_y + 5, f"{n:,}", size=13,
-                 anchor="start", fill=MUTED)
-        cursor += 2 * rr + 74
-
+    # Consistent color-direction guides for each cohort.
+    add_gradient_key(svg, panels[0][0], "South", "North")
+    add_gradient_key(svg, panels[0][1], "West", "East")
+    add_gradient_key(svg, panels[0][2], "West", "East")
     output_svg = args.output.with_suffix(".svg")
     output_svg.parent.mkdir(parents=True, exist_ok=True)
     output_svg.write_text(svg.finish(), encoding="utf-8")
@@ -1122,6 +1081,7 @@ def render_figure(args) -> tuple[Path, dict]:
 
 def find_browser() -> Path | None:
     candidates = [
+        Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
         Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
         Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
         Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),

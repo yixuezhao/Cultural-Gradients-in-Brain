@@ -8,7 +8,7 @@ for k=1:numel(D.panels)
     d=D.panels{k};if ~ismember(d.name,names),continue;end
     pc=str2double(d.name(end));pre=sprintf('pc%d_',pc);
     if startsWith(d.name,'Fig3c'),v=S.([pre 'bar_values']);d.y=v([1 3 2 4 5]);
-    else,d.x=-S.([pre 'target']);d.y=-S.([pre 'fitted']); % same minus different provinces
+    else,d.x=-S.([pre 'target']);d.y=-S.([pre 'fitted']); % Homestayers minus relocators
     end
     D.panels{k}=d;
 end

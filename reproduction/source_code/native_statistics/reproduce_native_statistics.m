@@ -15,8 +15,9 @@ for panel_index=1:numel(D.panels)
   source=load(fullfile(package,'source_data','Figure3','Fig3cd_SourceData.mat'));
   pc=str2double(d.name(end));pre=sprintf('pc%d_',pc);
   if startsWith(d.name,'Fig3c'),v=source.([pre 'bar_values']);d.y=v([1 3 2 4 5]);
-  else,d.x=-source.([pre 'target']);d.y=-source.([pre 'fitted']);end % same minus different provinces
+  else,d.x=-source.([pre 'target']);d.y=-source.([pre 'fitted']);end % Homestayers minus relocators
  end
+ if strcmp(d.folder,'Figure3') && startsWith(d.name,'Fig3d_'),d.xlabel='Homestayers − relocators';end
  if strcmp(d.folder,'ExtendedDataFigure13') && strcmp(d.kind,'heatmap')
   v=load(fullfile(package,'source_data',d.folder,[d.name '_null_statistics.mat']));
   fields=fieldnames(v);for k=1:numel(fields),d.(fields{k})=v.(fields{k});end
@@ -165,6 +166,9 @@ for panel_index=1:numel(D.panels)
   for j=1:size(d.y,2),ci=min(j,size(colors,1));plot(d.x,d.y(:,j),'-o','Color',colors(ci,:),'LineWidth',1.5,'MarkerSize',4,'MarkerFaceColor',colors(ci,:));end
   legend(string(d.labels),'Location','best','Box','off');xlabel(d.xlabel);ylabel(d.ylabel);box off;set(ax,'TickDir','out','FontSize',8,'LineWidth',.85);
  case 'ribbons'
+  if ismatrix(d.series) && size(d.series,1)==numel(d.x) && size(d.series,2)==3
+   d.series=reshape(d.series,1,numel(d.x),3); d.labels=string(d.labels);
+  end
   hold on;colors=[.85 .33 .10;0 .45 .74];
   for j=1:size(d.series,1)
    a=squeeze(d.series(j,:,:));xx=d.x(:);ok=all(isfinite(a),2);xx=xx(ok);a=a(ok,:);c=colors(min(j,2),:);
@@ -213,11 +217,26 @@ for panel_index=1:numel(D.panels)
   set(f,'Position',[100 100 360 280]);x=double(d.x(:));y=d.y(:);hold on;mdl=fitlm(x,y);xx=linspace(min(x),max(x),100)';[yy,ci]=predict(mdl,xx);fill([xx;flipud(xx)],[ci(:,1);flipud(ci(:,2))],[.9 .9 .9],'EdgeColor','none','FaceAlpha',.5);plot(xx,yy,'Color',[.4 .4 .4],'LineWidth',.85);scatter(x,y,25,d.color,'filled');xlim([min(x)-.5 max(x)+.5]);xticks(x);xticklabels(string(d.labels));xtickangle(45);ylabel('Task effect');box off;set(ax,'FontSize',8,'TickDir','out','LineWidth',.85);
   if isfield(d,'stats'),text(.04,.94,d.stats,'Units','normalized','FontSize',8,'VerticalAlignment','top');end
  case 'paired_histogram'
-  set(f,'Position',[100 100 550 300]);hold on;
-  histogram(d.null_H,55,'Normalization','probability','FaceColor',[230 160 148]/255,'FaceAlpha',.75,'EdgeColor','none');histogram(d.null_L,55,'Normalization','probability','FaceColor',[141 161 198]/255,'FaceAlpha',.75,'EdgeColor','none');
-  colors=[181 79 72;65 99 160;230 160 148;141 161 198]/255;values=d.means([5 6 3 4]);for j=1:4,xline(values(j),'Color',colors(j,:),'LineWidth',1.5);end
+  set(f,'Position',[100 100 800 365]);set(ax,'Position',[.095 .17 .68 .70]);hold on;
+  assert(abs(d.cross-(d.means(3)-d.means(4)))<1e-9 && abs(d.same-(d.means(5)-d.means(6)))<1e-9);
+  hh=histogram(d.null_H,55,'Normalization','probability','FaceColor',[230 160 148]/255,'FaceAlpha',.75,'EdgeColor','none');
+  ll=histogram(d.null_L,55,'Normalization','probability','FaceColor',[141 161 198]/255,'FaceAlpha',.75,'EdgeColor','none');
+  colors=[181 79 72;65 99 160;230 160 148;141 161 198]/255;values=d.means([5 6 3 4]);ln=gobjects(4,1);
+  top=max([hh.Values ll.Values]);ylim([0,top*1.26]);
+  for j=1:4,ln(j)=plot([values(j) values(j)],[0 top*.94],'Color',colors(j,:),'LineWidth',1.7);end
+  for j=1:2
+   y=top*(1.06+.09*(j-1));from=values(j);to=values(j+2);
+   plot(from,y,'v','MarkerEdgeColor','none','MarkerFaceColor',colors(j,:));
+   plot([from to],[y y],'-','Color',colors(j+2,:),'LineWidth',1);
+   if to>from,m='>';else,m='<';end
+   plot(to,y,m,'MarkerEdgeColor','none','MarkerFaceColor',colors(j+2,:));
+  end
+  legend(ax,[ln;hh;ll],{'relocators H→H','relocators L→L','relocators H→L','relocators L→H','homestayers H','homestayers L'},'Location','northwest','Box','off','FontSize',7);
   xlim([-.2 .2]);xlabel('Positive ROIs - Negative ROIs');ylabel('Proportion');box off;set(ax,'FontSize',8,'TickDir','out','LineWidth',.85);
-  inset=axes(f,'Position',[.74 .61 .20 .26]);histogram(d.null_difference,40,'Normalization','pdf','FaceColor',[.8 .8 .8],'EdgeColor','none');hold on;xline(d.cross,'Color',[.698 .094 .169]);xline(d.same,'k--');title(sprintf('p = %.3f',d.p_cross),'FontSize',8);set(inset,'FontSize',6,'YTick',[]);box off;
+  inset=axes(f,'Position',[.80 .48 .17 .30]);histogram(d.null_difference,40,'Normalization','pdf','FaceColor',[.8 .8 .8],'EdgeColor','none');hold on;
+  red=xline(d.cross,'Color',[.698 .094 .169],'LineWidth',1.2);black=xline(d.same,'k:','LineWidth',1.2);
+  title(sprintf('p = %.4f',d.p_cross),'FontSize',8);set(inset,'FontSize',6,'YTick',[]);box off;
+  legend(inset,[red black],{'H→L − L→H','H→H − L→L'},'Location','southoutside','Box','off','FontSize',7);
  case 'roi_intervals'
   set(f,'Position',[100 100 280 450]);y=(numel(d.stable):-1:1)';hold on;m=d.stable(:);v=d.mover(:);fill([m;flipud(v)],[y;flipud(y)],d.light,'FaceAlpha',.25,'EdgeColor','none');errorbar(m,y,m-d.lo(:),d.hi(:)-m,'horizontal','o','Color',d.color,'MarkerSize',3,'CapSize',2);plot(v,y,'o-','Color',d.light,'MarkerSize',3,'LineWidth',.7);xline(0,'--','Color',[.6 .6 .6]);xlim([-.2 .2]);xlabel('Z-scored thickness');set(ax,'YTick',[],'FontSize',8,'TickDir','out','LineWidth',.85);box off;
  end

@@ -1,4 +1,4 @@
-function [h, p_val] = plot_perm_validation(null_dist, real_val, title_str, xlabel_str, isonetail, supplied_p)
+function [h, p_val] = plot_perm_validation(null_dist, real_val, title_str, xlabel_str, isonetail, supplied_p, is_fig3b)
 % PLOT_PERM_VALIDATION Plot permutation test validation plot (histogram + KDE + true value line)
 %
 % usage:
@@ -54,7 +54,9 @@ end
 plot([real_val real_val], [0, max_y], 'Color', [0.8500 0.3250 0.0980], 'LineWidth', line_width, 'LineStyle', line_style);
 
 % 8. Title generation (including statistical values)
-if p_val == 0
+if nargin >= 7 && is_fig3b && p_val == 0
+    p_str = '\it{p_{perm}} ≈ 0';
+elseif p_val == 0
     p_str = sprintf('\\it{p_{perm}} < %.4f', 1/length(null_dist));
 else
     p_str = sprintf('\\it{p_{perm}} = %.4f', p_val);
