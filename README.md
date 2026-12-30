@@ -1,6 +1,6 @@
 # Cultural gradients in human brain structure
 
-[Download the plotting code and figure source data](https://github.com/z-collab-max/Cultural-Gradients-in-Brain/releases/tag/science-2026-12-28) for Figs. 1–5 and figs. S1–S19. Download both **Science_Code.zip** and **Science_Source_Data.zip** under Assets. Extract them into one directory. Start with [the reproduction guide](reproduction/README_review.md) and [panel index](reproduction/panel_coverage.csv). The automatic GitHub source archives omit the data.
+[Download the plotting code and figure source data](https://github.com/yixuezhao/Cultural-Gradients-in-Brain/releases/tag/science-2026-12-28) for Figs. 1–5 and figs. S1–S19. Download both **Science_Code.zip** and **Science_Source_Data.zip** under Assets. Extract them into one directory. Start with [the reproduction guide](reproduction/README_review.md) and [panel index](reproduction/panel_coverage.csv). The automatic GitHub source archives omit the data.
 
 The [reproduction directory](reproduction/) contains the figure scripts. The analysis examples below run from the repository root with synthetic inputs. In the release packages, the same examples run from `example_code/`.
 

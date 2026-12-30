@@ -1,6 +1,6 @@
 # Science figure code and source data
 
-Extract `Science_Code.zip` and `Science_Source_Data.zip` into the same directory, preserving their folder structure. Both archives are available in the [figure release](https://github.com/z-collab-max/Cultural-Gradients-in-Brain/releases/tag/science-2026-12-28). Use `science_figures.csv` to look up each figure and its page in the baseline combined PDF (`baseline_page`). The plotting scripts use the original directory names internally. `panel_coverage.csv` lists figure panels, source files and applicable restrictions. `source_files.csv` gives the size and SHA-256 of each supplied input.
+Extract `Science_Code.zip` and `Science_Source_Data.zip` into the same directory, preserving their folder structure. Both archives are available in the [figure release](https://github.com/yixuezhao/Cultural-Gradients-in-Brain/releases/tag/science-2026-12-28). Use `science_figures.csv` to look up each figure and its page in the baseline combined PDF (`baseline_page`). The plotting scripts use the original directory names internally. `panel_coverage.csv` lists figure panels, source files and applicable restrictions. `source_files.csv` gives the size and SHA-256 of each supplied input.
 
 ## Reproduce Figure 3
 
@@ -34,7 +34,7 @@ python source_code/ExtendedDataFigure2/reproduce_edfig2a_unified.py --svg-only
 
 `source_data/PlottingInputs` contains packed group-level statistics and spatial arrays shared by several plots. Most brain maps use 308 cortical regions. Fig. S10 uses fsaverage5 with 10,242 vertices per hemisphere, left followed by right. The two fig. S6 travelling-participant thickness matrices, site-by-ROI deviations and participant-specific errors are restricted. The source archive includes the between-participant correlation for each of 25 shared centres (panel B). Panel D describes the fitted calibration functions. Fig. S15 is a workflow schematic. Fig. S1E supplies the demographic values displayed on the submitted plate. Their original cohort selection is under verification.
 
-The independent example workflows in `example_code` use synthetic or simulated inputs. The same examples are available in the [tagged repository](https://github.com/z-collab-max/Cultural-Gradients-in-Brain/tree/science-2026-12-28). The figure-specific scripts and observed group summaries are supplied with these archives. Survey sources and item identifiers for the six VSM dimensions are listed in Table S17 at the end of the Supplementary Materials.
+The independent example workflows in `example_code` use synthetic or simulated inputs. The same examples are available in the [tagged repository](https://github.com/yixuezhao/Cultural-Gradients-in-Brain/tree/science-2026-12-28). The figure-specific scripts and observed group summaries are supplied with these archives. Survey sources and item identifiers for the six VSM dimensions are listed in Table S17 at the end of the Supplementary Materials.
 
 
 ## Scope of the release
