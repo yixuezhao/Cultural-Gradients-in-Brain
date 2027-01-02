@@ -216,7 +216,6 @@ distances_fromBJ = distances;
 Culnames_used = {'Hofstede_indvcoll_control','Hofstede_indvres_control','Hofstede_lonvsho_control','Hofstede_masvfem_control','Hofstede_powerdis_control','Hofstede_unceravoi_control','z_tightness_all_ex_control'};
 p1idx = Culdata_cal_han.province == '北京市';
 plist = unique(Culdata_cal_han.province);
-variance_reference = Culdata_cal_han.province == plist(end);
 Culdis_from_Beijing_all = nan(length(plist),length(Culnames_used));
 
 for ppp = 1:length(plist)
@@ -226,7 +225,7 @@ for ppp = 1:length(plist)
         M_gen1 = mean(Culdata_cal_han.(Culnames_used{ccc})(p1idx));
         M_gen2 = mean(Culdata_cal_han.(Culnames_used{ccc})(p2idx));
         theta_g = (M_gen1 - M_all)^2 + (M_gen2 - M_all)^2;
-        theta_t = var(Culdata_cal_han.(Culnames_used{ccc})(variance_reference));
+        theta_t = var(Culdata_cal_han.(Culnames_used{ccc})(p1idx | p2idx));
         Culdis_from_Beijing_all(ppp,ccc) = theta_g/theta_t;
     end
 end

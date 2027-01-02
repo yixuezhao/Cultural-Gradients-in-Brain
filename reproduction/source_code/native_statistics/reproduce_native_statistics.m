@@ -11,6 +11,18 @@ set(groot,'defaultFigureVisible','off');
 for panel_index=1:numel(D.panels)
  d=D.panels{panel_index};if ~isempty(folder)&&~strcmp(folder,d.folder),continue;end
  if ~isempty(names)&&~ismember(d.name,names),continue;end
+ if use_saved_panels && strcmp(d.folder,'ExtendedDataFigure1') && ismember(d.name,{'EDFig1b','EDFig1c'})
+  tab=readtable(fullfile(package,'source_data',d.folder,'EDFig1bc_source_data.csv'),'Encoding','UTF-8');
+  assert(isequal(string(tab.Plot_label(:)),string(d.labels(:))),'S1 province order differs between the CSV and the plotting inputs.');
+  if strcmp(d.name,'EDFig1b')
+   d.x=tab.CFST_PC1; d.y=tab.CFST_PC2;
+   d.xse=tab.CFST_PC1_bootstrap_SD; d.se=tab.CFST_PC2_bootstrap_SD;
+  else
+   d.x=tab.Distance_from_Beijing_km; d.y=tab.CFST_all;
+   d.xse=zeros(size(d.x)); d.se=tab.CFST_all_bootstrap_SD;
+  end
+  cc=corrcoef(d.x,d.y); d.stats=sprintf('r = %.3f',cc(1,2));
+ end
  if use_saved_panels && strcmp(d.folder,'Figure3') && ismember(d.name,{'Fig3c_PC1','Fig3c_PC2','Fig3d_PC1','Fig3d_PC2'})
   source=load(fullfile(package,'source_data','Figure3','Fig3cd_SourceData.mat'));
   pc=str2double(d.name(end));pre=sprintf('pc%d_',pc);
@@ -197,9 +209,105 @@ for panel_index=1:numel(D.panels)
  case 'error_scatter'
   set(f,'Position',[100 100 380 320]);x=d.x(:);y=d.y(:);se=d.se(:);hold on;
   if strcmp(d.folder,'ExtendedDataFigure1')
-   errorbar(x,y,se,se,d.xse(:),d.xse(:),'Color','#E18F81','LineStyle','none','LineWidth',.75);plot(x,y,'.','Color','#E18F81','MarkerSize',20);text(x,y,string(d.labels),'Color','#E18F81','FontSize',5);
-   if endsWith(d.name,'c'),co=polyfit(x,y,1);xx=xlim;plot(xx,polyval(co,xx),'Color','#E18F81','LineWidth',1.5);end
-   xlabel(d.xlabel);ylabel(d.ylabel);box off;set(ax,'FontName','Helvetica','FontSize',8,'TickDir','out','LineWidth',.85);
+   % S1B and S1C use province summaries. Error bars are bootstrap standard errors.
+   if isprop(f,'Theme'),theme(f,'light');end
+   set(f,'Position',[100 100 640 525],'Color','w');
+   set(ax,'Color','w','XColor','k','YColor','k');
+   set(ax,'Units','normalized','Position',[.14 .135 .815 .785]);
+   if endsWith(d.name,'b')
+    xl=[-.01 .08]; yl=[-.005 .035]; xticks(-.01:.01:.08);
+    xlabel('CFST (cultural dimensions on PC1)'); ylabel('CFST (cultural dimensions on PC2)');
+    offsets=[
+     199 187 188.25 196.00  % Jilin
+     311 380 286.35 371.00  % Sichuan
+     51 296 77.60 296.00  % Ningxia
+     288 312 252.40 312.00  % Shandong
+     258 254 234.55 263.00  % Jiangsu
+     40 340 65.35 340.00  % Hainan
+     200 236 174.55 245.00  % Guizhou
+     316 244 292.60 235.00  % Qinghai
+     81 258 NaN NaN  % Shanghai
+     227 375 199.61 375.00  % Yunnan
+     67 449 78.99 440.00  % Inner Mongolia
+     38 425 NaN NaN  % Beijing
+     39 360 62.75 360.00  % Tianjin
+     252 404 231.15 404.00  % Anhui
+     138 427 158.55 418.00  % Shanxi
+     51 192 87.50 201.00  % Guangdong
+     53 318 82.45 318.00  % Guangxi
+     216 427 191.75 418.00  % Xinjiang
+     282 358 261.00 349.00  % Jiangxi
+     40 277 57.25 286.00  % Hebei
+     112 407 NaN NaN  % Henan
+     285 335 258.70 326.00  % Zhejiang
+     257 291 235.75 291.00  % Hubei
+     200 285 180.30 294.00  % Hunan
+     128 205 145.08 214.00  % Gansu
+     42 384 64.10 384.00  % Fujian
+     423 202 408.60 211.00  % Tibet
+     132 230 122.99 239.00  % Liaoning
+     48 210 81.65 219.00  % Chongqing
+     148 339 NaN NaN  % Shaanxi
+     166 357 123.40 357.00  % Heilongjiang
+    ];
+   else
+    xl=[0 3000]; yl=[-.005 .045]; xticks(0:500:3000);
+    xlabel(d.xlabel); ylabel(d.ylabel);
+    offsets=[
+     144 250 154.75 259.00  % Jilin
+     331 339 306.35 330.00  % Sichuan
+     142 302 164.60 311.00  % Ningxia
+     51 275 73.40 284.00  % Shandong
+     130 269 153.45 278.00  % Jiangsu
+     465 399 457.26 390.00  % Hainan
+     345 243 345.83 252.00  % Guizhou
+     304 203 280.60 212.00  % Qinghai
+     240 354 NaN NaN  % Shanghai
+     399 379 417.54 370.00  % Yunnan
+     128 448 81.25 439.00  % Inner Mongolia
+     37 429 12.85 429.00  % Beijing
+     35 378 NaN NaN  % Tianjin
+     141 352 157.85 343.00  % Anhui
+     113 369 NaN NaN  % Shanxi
+     419 274 382.50 283.00  % Guangdong
+     451 324 425.55 333.00  % Guangxi
+     525 344 500.75 353.00  % Xinjiang
+     310 265 289.00 274.00  % Jiangxi
+     29 336 46.25 345.00  % Hebei
+     157 395 NaN NaN  % Henan
+     243 246 224.70 255.00  % Zhejiang
+     210 225 210.55 234.00  % Hubei
+     284 291 267.35 300.00  % Hunan
+     250 268 236.12 277.00  % Gansu
+     346 388 323.90 388.00  % Fujian
+     544 127 525.60 127.00  % Tibet
+     78 317 103.90 326.00  % Liaoning
+     328 362 294.35 353.00  % Chongqing
+     174 375 181.08 366.00  % Shaanxi
+     246 394 211.35 385.00  % Heilongjiang
+    ];
+    co=polyfit(x,y,1);
+    plot(xl,polyval(co,xl),'Color','#E18F81','LineWidth',1.5);
+   end
+   xlim(xl); ylim(yl); yticks(yl(1):.005:yl(2));
+   if endsWith(d.name,'b')
+    errorbar(x,y,se,se,d.xse(:),d.xse(:),'Color','#F3CEC9','LineStyle','none','CapSize',5);
+   else
+    errorbar(x,y,se,'Color','#F3CEC9','LineStyle','none','CapSize',5);
+   end
+   % Label anchors and leader endpoints in the 600 by 474 plotting area.
+   mapx=@(u) xl(1)+u*diff(xl)/600;
+   mapy=@(v) yl(2)-v*diff(yl)/474;
+   for j=1:numel(x)
+    if isfinite(offsets(j,3))
+     plot([x(j) mapx(offsets(j,3))],[y(j) mapy(offsets(j,4))],'Color','#C3897F','LineWidth',.4);
+    end
+   end
+   plot(x,y,'.','Color','#E18F81','MarkerSize',13);
+   text(mapx(offsets(:,1)),mapy(offsets(:,2)),string(d.labels(:)),'Color','#BF7164','FontSize',8,'HorizontalAlignment','center','VerticalAlignment','middle');
+   [cc,pp]=corrcoef(x,y); r=cc(1,2); p=pp(1,2);
+   text(mapx(30),mapy(56),sprintf('r = %.3f, p = %.3f',r,p),'FontSize',10);
+   box off;set(ax,'FontName','Arial','FontSize',8,'TickDir','out','LineWidth',.85);
   else
   if isfield(d,'xse'),errorbar(x,y,se,se,d.xse(:),d.xse(:),'o','Color',d.color,'MarkerSize',3,'LineWidth',.8,'CapSize',2);else,errorbar(x,y,se,'o','Color',d.color,'MarkerSize',3,'LineWidth',.7,'CapSize',0);end
   coef=polyfit(x,y,1);xx=linspace(min(x),max(x),100)';A=[x ones(size(x))];covb=inv(A'*A)*sum((y-A*coef(:)).^2)/(numel(y)-2);V=[xx ones(size(xx))];yy=V*coef(:);delta=1.96*sqrt(sum((V*covb).*V,2));plot(xx,yy,'Color',[.5 .5 .5],'LineWidth',1);fill([xx;flipud(xx)],[yy-delta;flipud(yy+delta)],[.5 .5 .5],'FaceAlpha',.15,'EdgeColor','none');
